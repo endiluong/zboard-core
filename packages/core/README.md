@@ -9,7 +9,7 @@
 | | |
 | --- | --- |
 | **0** | cards rendered by React for the moves of a drag, however far you pull |
-| **Under 10 µs** | of engine work for a pointer move, on a board of 10,000 elements |
+| **Under 10 µs** | of engine work for each pointer move of a pan or a drag of up to 100 cards, on a board of 10,000 |
 | **15 kB** | gzipped, for the core, the browser side and the React package together |
 | **0** | dependencies of the core |
 
@@ -98,7 +98,7 @@ Keep everything else in your own data, under the same id.
 
 `board.getState()` is a snapshot: the elements, the view, the selection and what the pointer is doing. It is never changed afterwards, and what didn't change stays the same object, so `===` tells you what did. `board.subscribe(fn)` calls you after every change.
 
-An element's `x` and `y` say where it is. `rects` has its measured size.
+An element's `x` and `y` say where it is, and `rects` has its measured size. An element with a `parent` gets its place from that one.
 
 What moves with every pointer event is not in there. `board.getTransient()` has it, and `zboard-core-dom` writes it to the page once per frame. This is why a drag doesn't render your components again and again.
 
@@ -195,12 +195,13 @@ Give the board all of them, but draw only the ones near the screen. `createSpati
 ```ts
 import { createSpatialIndex, type Board } from 'zboard-core';
 
-/** Calls draw with the ids near the screen, each time they may have changed. Answers the function that stops it. */
-export function watchVisible(board: Board, screen: () => { w: number; h: number }, draw: (ids: string[]) => void): () => void {
+/** Calls draw with the ids near the screen, each time the board changes. Call update when the screen's size does. */
+export function watchVisible(board: Board, screen: () => { w: number; h: number }, draw: (ids: string[]) => void) {
   const index = createSpatialIndex();
   let { elements, rects } = board.getState();
   const add = (id: string) => {
     const el = elements.get(id)!;
+    if (el.parent && elements.has(el.parent)) return void index.delete(id); // its parent draws it
     const { w, h } = rects.get(id) ?? { w: el.w, h: el.h ?? 200 };
     index.set(id, { x: el.x, y: el.y, w, h });
   };
@@ -212,7 +213,10 @@ export function watchVisible(board: Board, screen: () => { w: number; h: number 
     if (elements !== old.elements || rects !== old.rects) {
       for (const id of old.elements.keys()) if (!elements.has(id)) index.delete(id);
       // What didn't change is the same object.
-      for (const [id, el] of elements) if (el !== old.elements.get(id) || rects.get(id) !== old.rects.get(id)) add(id);
+      for (const [id, el] of elements) {
+        const parentCame = el.parent && elements.has(el.parent) !== old.elements.has(el.parent);
+        if (el !== old.elements.get(id) || rects.get(id) !== old.rects.get(id) || parentCame) add(id);
+      }
     }
     const { x, y, s } = board.getTransient().view; // where the board is now, also in the middle of a pan
     const { w, h } = screen();
@@ -221,7 +225,7 @@ export function watchVisible(board: Board, screen: () => { w: number; h: number 
   }
   update();
   const stops = [board.subscribe(update), board.subscribeFrame(update)];
-  return () => stops.forEach((stop) => stop());
+  return { update, stop: () => stops.forEach((stop) => stop()) };
 }
 ```
 

@@ -21,7 +21,7 @@ A user moves around a board and moves what is on it, with a mouse, a pen or fing
 
 Preconditions: the example is built.
 
-- **All of them.** Run `npm run e2e`. It drives both pages with real mouse, wheel and finger events and prints 36 PASS lines and `FAILS=0`.
+- **All of them.** Run `npm run e2e`. It drives both pages with real mouse, wheel and finger events and prints 36 PASS lines and `FAILS=0`, then does the moodboard's 11.
 - **Look at it.** Drive the changed gesture on the run's own port with `drag` from `e2e/lib.mjs` and take a screenshot before and after.
 - **Unhappy.** Send a `pointercancel` to the window in the middle of a drag: a cancelled drag puts the element back and gives no `commit`.
 - **Unhappy.** At 390x844, a quick finger still moves the board and a held one the note.

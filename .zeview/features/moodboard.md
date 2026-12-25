@@ -29,4 +29,4 @@ Preconditions: the app runs on `$PORT`.
 
 ## Checks
 
-- `.zeview/helpers/drive-moodboard.mjs` covers all sub-features.
+- `.zeview/helpers/drive-moodboard.mjs` covers all sub-features. `npm run e2e` runs it too, on a port of its own.

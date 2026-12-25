@@ -86,7 +86,6 @@ jobs:
       - run: npm run build -w example
       - run: npx playwright-core install --with-deps chromium
       - run: npm run e2e
-      - run: node .zeview/helpers/drive-moodboard.mjs
 
   # What the rules for main ask for, so a new package needs no change there.
   tests:
