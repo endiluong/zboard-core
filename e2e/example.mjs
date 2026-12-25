@@ -1,29 +1,16 @@
 // The board engine's example app, in React and in Vue (example/): pan, zoom, select, drag, resize and undo
 // work the same in both, with real mouse, wheel and finger events.
 //   npm run build -w example && npm run e2e
-import fs from 'node:fs';
-import http from 'node:http';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { center, check, done, drag, launch, sleep } from './lib.mjs';
+import { center, check, done, drag, launch, serveExample, sleep } from './lib.mjs';
 
-const dir = process.env.EXAMPLE_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '../example/dist');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
-const server = http.createServer((req, res) => {
-  const f = path.join(dir, path.normalize(new URL(req.url, 'http://x').pathname));
-  if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return res.writeHead(404).end();
-  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
-  fs.createReadStream(f).pipe(res);
-});
-await new Promise((ready) => server.listen(0, ready));
-
+const { url, close } = await serveExample();
 const browser = await launch();
 for (const app of ['react', 'vue']) {
   const page = await (await browser.newContext({ viewport: { width: 1200, height: 800 }, hasTouch: true })).newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/favicon|404/.test(m.text()) && errors.push(m.text()));
-  await page.goto(`http://localhost:${server.address().port}/${app}.html`);
+  await page.goto(`${url}/${app}.html`);
   const note = (id) => page.locator(`[data-element-id="${id}"]`);
   const box = async (id) => {
     const { x, y, width } = await note(id).boundingBox();
@@ -99,5 +86,5 @@ for (const app of ['react', 'vue']) {
   check(!errors.length, `${app}: no errors on the page`, errors.join(' | '));
 }
 await browser.close();
-server.close();
+close();
 done();
