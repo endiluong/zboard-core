@@ -1,4 +1,4 @@
-import type { Board, View } from '@zboard/core';
+import type { Board, View } from 'zboard-core';
 
 export interface DrawViewOptions {
   /** The node that holds every element. */

@@ -1,20 +1,59 @@
-# Import rules, types, unit tests, what npm would get, and the example app in a real browser.
+# Every package by itself, all at the same time: types, unit tests and build. Then all of them together: import
+# rules, what npm would get, and the example app in a real browser.
 name: Check
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call: # release.yml runs this first
 
 permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.ref }}
+  group: check-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  packages:
+  # A new folder in packages/ gets its own job by itself.
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      packages: ${{ steps.list.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: list
+        run: echo "packages=$(ls packages/*/package.json | cut -d/ -f2 | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: list
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.list.outputs.packages) }}
+    name: ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PACKAGE: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck -- "$PACKAGE"
+      - run: npm test -- "$PACKAGE/"
+      - run: npm run build -- "$PACKAGE"
+
+  together:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,7 +65,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
+      - run: npm run lint
+      - run: npm run typecheck -- tests
+      - run: npm test -- check-imports build.test
       - name: What npm would get, installed in an empty project
         run: npm run test:pack
 

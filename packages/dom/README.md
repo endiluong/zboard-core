@@ -1,18 +1,16 @@
-# @zboard/dom
+# zboard-core-dom
 
-The browser side of [`@zboard/core`](https://github.com/endiluong/zboard-engine/tree/main/packages/core), without a framework: it hands mouse, pen, touch and wheel events to the board, and moves elements on the page once per frame.
-
-> Not on npm yet. Until then, build and install the `.tgz` files: see the [repository](https://github.com/endiluong/zboard-engine#install).
+The browser side of [`zboard-core`](https://github.com/endiluong/zboard-core/tree/main/packages/core), without a framework: it hands mouse, pen, touch and wheel events to the board, and moves elements on the page once per frame.
 
 ```sh
-npm install @zboard/core @zboard/dom
+npm install zboard-core zboard-core-dom
 ```
 
-`@zboard/react` and `@zboard/vue` do all of this for you. Without them:
+`zboard-core-react` and `zboard-core-vue` do all of this for you. Without them:
 
 ```ts
-import { createBoard } from '@zboard/core';
-import { connectPage, drawView, elementNodes, elementStyle, listenWheel, pageHost, shownElements } from '@zboard/dom';
+import { createBoard } from 'zboard-core';
+import { connectPage, drawView, elementNodes, elementStyle, listenWheel, pageHost, shownElements } from 'zboard-core-dom';
 
 const canvas = document.querySelector<HTMLElement>('.canvas')!;
 const world = canvas.querySelector<HTMLElement>('.world')!;
@@ -60,10 +58,10 @@ Buttons, links and text fields keep their own presses. For anything else, write 
 
 | Package | For |
 | --- | --- |
-| `@zboard/core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| `@zboard/dom` | The browser side: events in, smooth movement out. No framework. |
-| `@zboard/react` | React components and hooks. |
-| `@zboard/vue` | Vue components and composables. |
+| `zboard-core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
+| `zboard-core-dom` | The browser side: events in, smooth movement out. No framework. |
+| `zboard-core-react` | React components and hooks. |
+| `zboard-core-vue` | Vue components and composables. |
 
 ## License
 

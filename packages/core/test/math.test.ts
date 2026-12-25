@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { bornOrder, boundsOf, edgePoint, intersects, stackOrder } from '@zboard/core';
+import { bornOrder, boundsOf, edgePoint, intersects, stackOrder } from 'zboard-core';
 
 const box = { x: 0, y: 0, w: 100, h: 50 };
 

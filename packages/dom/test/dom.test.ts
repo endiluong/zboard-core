@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { createBoard, type BoardElement } from '@zboard/core';
-import { boxIn, connectPage, dotsAt, dotsLayer, drawDrag, drawResize, drawView, elementNodes, elementStyle, followPointers, listenWheel, pageHost, pointerInput, redrawSharp, shownElements } from '@zboard/dom';
+import { createBoard, type BoardElement } from 'zboard-core';
+import { boxIn, connectPage, dotsAt, dotsLayer, drawDrag, drawResize, drawView, elementNodes, elementStyle, followPointers, listenWheel, pageHost, pointerInput, redrawSharp, shownElements } from 'zboard-core-dom';
 
 const el = (id: string): BoardElement => ({ id, type: 'note', x: 0, y: 0, w: 240, h: null, z: 0, parent: null, order: null });
 const event = (type: string, clientX: number, more: PointerEventInit = {}) => new PointerEvent(type, { pointerId: 1, pointerType: 'mouse', clientX, clientY: 5, button: type === 'pointermove' ? -1 : 0, ...more });

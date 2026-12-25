@@ -1,4 +1,4 @@
-# @zboard/core
+# zboard-core
 
 ## 0.1.0
 

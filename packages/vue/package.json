@@ -1,5 +1,5 @@
 {
-  "name": "@zboard/vue",
+  "name": "zboard-core-vue",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,15 +16,18 @@
     "vue3",
     "typescript"
   ],
-  "homepage": "https://github.com/endiluong/zboard-engine#readme",
-  "bugs": "https://github.com/endiluong/zboard-engine/issues",
+  "homepage": "https://github.com/endiluong/zboard-core#readme",
+  "bugs": "https://github.com/endiluong/zboard-core/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/endiluong/zboard-engine.git",
+    "url": "git+https://github.com/endiluong/zboard-core.git",
     "directory": "packages/vue"
   },
   "license": "MIT",
   "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "echo 'Publish with npm run release, see RELEASING.md' && exit 1"
+  },
   "files": [
     "dist"
   ],
@@ -36,8 +39,8 @@
     }
   },
   "dependencies": {
-    "@zboard/core": "0.1.0",
-    "@zboard/dom": "0.1.0"
+    "zboard-core": "^0.1.0",
+    "zboard-core-dom": "^0.1.0"
   },
   "peerDependencies": {
     "vue": ">=3.4"

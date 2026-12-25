@@ -1,7 +1,6 @@
 {
-  "name": "@zboard/react",
+  "name": "zboard-core-react",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "React components and hooks for an infinite canvas: whiteboards and moodboards with pan, zoom, drag, resize and undo, drawn with your own components.",
   "keywords": [
@@ -16,15 +15,18 @@
     "react-hooks",
     "typescript"
   ],
-  "homepage": "https://github.com/endiluong/zboard-engine#readme",
-  "bugs": "https://github.com/endiluong/zboard-engine/issues",
+  "homepage": "https://github.com/endiluong/zboard-core#readme",
+  "bugs": "https://github.com/endiluong/zboard-core/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/endiluong/zboard-engine.git",
+    "url": "git+https://github.com/endiluong/zboard-core.git",
     "directory": "packages/react"
   },
   "license": "MIT",
   "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "echo 'Publish with npm run release, see RELEASING.md' && exit 1"
+  },
   "files": [
     "dist"
   ],
@@ -36,8 +38,8 @@
     }
   },
   "dependencies": {
-    "@zboard/core": "0.1.0",
-    "@zboard/dom": "0.1.0"
+    "zboard-core": "^0.1.0",
+    "zboard-core-dom": "^0.1.0"
   },
   "peerDependencies": {
     "react": ">=18"

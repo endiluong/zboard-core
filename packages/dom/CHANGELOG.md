@@ -1,4 +1,4 @@
-# @zboard/dom
+# zboard-core-dom
 
 ## 0.1.0
 
@@ -9,4 +9,4 @@
 ### Patch Changes
 
 - Updated dependencies [07afaad]
-  - @zboard/core@0.1.0
+  - zboard-core@0.1.0

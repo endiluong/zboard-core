@@ -1,0 +1,46 @@
+# Puts new versions on npm, each package on its own. Only runs when someone starts it: Actions, Release, Run workflow.
+# Needs no npm token: npm trusts this file in this repo (RELEASING.md says how to set that up).
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Folders in packages/ to release, like "core dom" (empty: every new version)'
+        default: ''
+      dry_run:
+        description: 'Only show what would be released'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  release:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # a git tag for each release
+      id-token: write # proves to npm that this is the workflow it trusts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # its npm can publish without a token
+      - run: npm ci --no-audit --no-fund
+      - name: Release
+        env:
+          PACKAGES: ${{ inputs.packages }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          read -ra names <<< "$PACKAGES"
+          npm run release -- $DRY "${names[@]}"

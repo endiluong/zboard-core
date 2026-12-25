@@ -6,9 +6,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pack, PACKAGES } from './pack.mjs';
+import { readPackages } from './build.mjs';
+import { pack } from './pack.mjs';
 
 const home = path.dirname(fileURLToPath(import.meta.url));
+const packages = readPackages();
+const PACKAGES = Object.keys(packages);
+const npmNames = PACKAGES.map((name) => packages[name].npm);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zb-pack-'));
 let fails = 0;
 const check = (ok, name, more = '') => {
@@ -27,7 +31,7 @@ const json = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const node = (args) => execFileSync(process.execPath, args, { cwd: tmp, encoding: 'utf8', stdio: 'pipe' });
 
 try {
-  const packed = pack(path.join(tmp, 'tgz'));
+  const packed = await pack(path.join(tmp, 'tgz'));
   for (const { name, files } of packed) {
     const odd = files.filter((f) => !/^(package\.json|README\.md|LICENSE|dist\/.+\.(js|d\.ts))$/.test(f));
     check(!odd.length && files.includes('README.md') && files.includes('LICENSE'), `${name}: only its build, README, license and package.json go to npm`, odd.join());
@@ -40,18 +44,18 @@ try {
     JSON.stringify({
       private: true,
       type: 'module',
-      dependencies: { ...Object.fromEntries(packed.map((p) => [`@zboard/${p.name}`, `file:${p.file}`])), ...react, vue: vue.vue },
+      dependencies: { ...Object.fromEntries(packed.map((p) => [packages[p.name].npm, `file:${p.file}`])), ...react, vue: vue.vue },
     })
   );
   execFileSync('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: tmp, stdio: 'inherit', shell: process.platform === 'win32' });
   for (const name of PACKAGES) {
-    const text = fs.readFileSync(path.join(tmp, 'node_modules/@zboard', name, 'package.json'), 'utf8');
-    check(!text.includes('zb-source') && !text.includes('devDependencies'), `${name}: its package.json has nothing of this repo in it`);
+    const text = fs.readFileSync(path.join(tmp, 'node_modules', packages[name].npm, 'package.json'), 'utf8');
+    check(!/zb-source|devDependencies|prepublishOnly/.test(text), `${name}: its package.json has nothing of this repo in it`);
   }
 
   attempt('they load in plain Node, and the core works there', () => {
-    const code = `import { createBoard } from '@zboard/core';
-      for (const name of ${JSON.stringify(PACKAGES)}) if (!Object.keys(await import('@zboard/' + name)).length) throw new Error(name + ' is empty');
+    const code = `import { createBoard } from 'zboard-core';
+      for (const name of ${JSON.stringify(npmNames)}) if (!Object.keys(await import(name)).length) throw new Error(name + ' is empty');
       const b = createBoard({ elements: [{ id: 'a' }] });
       b.selectAll();
       if (b.getState().selection.size !== 1) throw new Error('nothing selected');`;

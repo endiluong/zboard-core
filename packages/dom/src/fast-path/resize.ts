@@ -1,4 +1,4 @@
-import type { Board } from '@zboard/core';
+import type { Board } from 'zboard-core';
 
 export interface DrawResizeOptions {
   /** The node of an element, or null when it isn't drawn: then it gets its width when it is. */

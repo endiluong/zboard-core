@@ -2,11 +2,16 @@
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@zboard/core", "@zboard/dom", "@zboard/react", "@zboard/vue"]],
+  "fixed": [],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@zboard/example"],
-  "privatePackages": { "version": true, "tag": false }
+  "ignore": [
+    "zboard-core-example"
+  ],
+  "privatePackages": {
+    "version": true,
+    "tag": false
+  }
 }

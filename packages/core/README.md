@@ -1,17 +1,15 @@
-# @zboard/core
+# zboard-core
 
 A headless infinite canvas engine for whiteboards and moodboards. It pans, zooms, drags, resizes, selects and undoes, with mouse, pen and touch, and draws nothing: how an element looks is up to you.
 
-> Not on npm yet. Until then, build and install the `.tgz` files: see the [repository](https://github.com/endiluong/zboard-engine#install).
-
 ```sh
-npm install @zboard/core @zboard/dom
+npm install zboard-core zboard-core-dom
 ```
 
-For a page, start with `@zboard/react` or `@zboard/vue`. On its own the core also runs in Node, for tests or on a server:
+For a page, start with `zboard-core-react` or `zboard-core-vue`. On its own the core also runs in Node, for tests or on a server:
 
 ```ts
-import { createBoard } from '@zboard/core';
+import { createBoard } from 'zboard-core';
 
 const board = createBoard({
   elements: [{ id: 'a', type: 'note', x: 0, y: 0, w: 240, h: 100, z: 0, parent: null, order: null }],
@@ -32,18 +30,18 @@ stop();
 
 ## Speed
 
-What moves with every pointer event stays out of your framework. `getState()` changes when a gesture starts, ends or selects something; `getTransient()` has what changes in between, and `@zboard/dom` writes that to the page once per frame.
+What moves with every pointer event stays out of your framework. `getState()` changes when a gesture starts, ends or selects something; `getTransient()` has what changes in between, and `zboard-core-dom` writes that to the page once per frame.
 
-In ZBoard, the app this engine comes from, panning a board of 10,000 cards takes the page about 2.5 ms of work per frame (95% of frames, Windows PC). ZBoard draws only the cards near the screen. The engine doesn't do that for you: the canvas of `@zboard/react` and `@zboard/vue` draws every element. With thousands of them, still give the board all, but draw only the ones in view yourself.
+In ZBoard, the app this engine comes from, panning a board of 10,000 cards takes the page about 2.5 ms of work per frame (95% of frames, Windows PC). ZBoard draws only the cards near the screen. The engine doesn't do that for you: the canvas of `zboard-core-react` and `zboard-core-vue` draws every element. With thousands of them, still give the board all, but draw only the ones in view yourself.
 
 ## The packages
 
 | Package | For |
 | --- | --- |
-| `@zboard/core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| `@zboard/dom` | The browser side: events in, smooth movement out. No framework. |
-| `@zboard/react` | React components and hooks. |
-| `@zboard/vue` | Vue components and composables. |
+| `zboard-core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
+| `zboard-core-dom` | The browser side: events in, smooth movement out. No framework. |
+| `zboard-core-react` | React components and hooks. |
+| `zboard-core-vue` | Vue components and composables. |
 
 ## License
 

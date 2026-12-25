@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { createBoard, resizeRects, type BoardElement, type BoardEvents, type BoardPolicy, type Hit, type PointerInput, type Transient } from '@zboard/core';
+import { createBoard, resizeRects, type BoardElement, type BoardEvents, type BoardPolicy, type Hit, type PointerInput, type Transient } from 'zboard-core';
 
 const el = (id: string, more: Partial<BoardElement> = {}): BoardElement => ({ id, type: 'note', x: 0, y: 0, w: 240, h: null, z: 0, parent: null, order: null, ...more });
 const at = (clientX: number, more: Partial<PointerInput> = {}): PointerInput => ({ pointerId: 1, pointerType: 'mouse', clientX, clientY: 0, button: 0, shiftKey: false, ctrlKey: false, metaKey: false, altKey: false, time: 0, ...more });

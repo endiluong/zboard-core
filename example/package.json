@@ -1,5 +1,5 @@
 {
-  "name": "@zboard/example",
+  "name": "zboard-core-example",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,10 +9,10 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@zboard/core": "0.1.0",
-    "@zboard/dom": "0.1.0",
-    "@zboard/react": "0.1.0",
-    "@zboard/vue": "0.1.0",
+    "zboard-core": "*",
+    "zboard-core-dom": "*",
+    "zboard-core-react": "*",
+    "zboard-core-vue": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "vue": "^3.5.48"

@@ -1,4 +1,4 @@
-# ZBoard engine: working notes for Claude
+# zboard-core: working notes for Claude
 
 The board engine of ZBoard (`endiluong/zboard`), as packages of its own. ZBoard uses the packed `.tgz` files.
 
@@ -16,7 +16,9 @@ The board engine of ZBoard (`endiluong/zboard`), as packages of its own. ZBoard 
 - One `commit` event per gesture, with the changes and what was there before.
 - The React and Vue READMEs show `example/App.*` and `example/board.css` word for word; `npm run test:pack` checks it.
 - The `zb-source` condition in `exports` lets the tests and the example read the TypeScript source. `pack.mjs` removes it.
-- Nothing is published on npm until the owner asks. Each package keeps `"private": true` until then.
+- Each folder in `packages/` is its own npm package with its own version. `"private": true` means not released; a package
+  that others need must be released with them.
+- Never publish. Only the owner releases, by hand or with the Release workflow (RELEASING.md).
 
 ## Before a pull request
 

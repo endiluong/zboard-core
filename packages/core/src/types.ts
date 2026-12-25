@@ -86,7 +86,7 @@ export interface Transient {
   readonly resize: { readonly sizes: ReadonlyMap<string, { w: number }> } | null;
 }
 
-/** A pointer event as a plain object. @zboard/dom makes them from the browser's. */
+/** A pointer event as a plain object. zboard-core-dom makes them from the browser's. */
 export interface PointerInput {
   pointerId: number;
   pointerType: 'mouse' | 'pen' | 'touch';

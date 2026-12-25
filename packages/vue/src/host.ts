@@ -1,5 +1,5 @@
 import { defineComponent, h, inject, provide, watchEffect, type InjectionKey, type PropType, type Slots } from 'vue';
-import { checkLayout, type Layout } from '@zboard/core';
+import { checkLayout, type Layout } from 'zboard-core';
 
 const KEY: InjectionKey<{ layout: Layout; parts: Slots }> = Symbol('layout');
 

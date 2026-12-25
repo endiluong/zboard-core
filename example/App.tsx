@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { createBoard } from '@zboard/core';
-import { pageHost } from '@zboard/dom';
-import { BoardProvider, Canvas, useBoard, useBoardApi, useBoardEvent, type RenderElement } from '@zboard/react';
+import { createBoard } from 'zboard-core';
+import { pageHost } from 'zboard-core-dom';
+import { BoardProvider, Canvas, useBoard, useBoardApi, useBoardEvent, type RenderElement } from 'zboard-core-react';
 import './board.css';
 
 // The board knows where things are. What is in them stays yours, by id.

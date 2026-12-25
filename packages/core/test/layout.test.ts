@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { checkLayout } from '@zboard/core';
+import { checkLayout } from 'zboard-core';
 
 test('a layout may move parts and leave them out, but not name one that is not there or use one twice', () => {
   const parts = ['zoom', 'toolbar', 'toast'];

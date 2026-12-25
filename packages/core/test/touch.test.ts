@@ -1,6 +1,6 @@
 // Fingers, with the steps and numbers of the touch code zboard had before this package.
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { createBoard, type BoardElement, type BoardEvents, type BoardOptions, type Hit, type PointerInput } from '@zboard/core';
+import { createBoard, type BoardElement, type BoardEvents, type BoardOptions, type Hit, type PointerInput } from 'zboard-core';
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());

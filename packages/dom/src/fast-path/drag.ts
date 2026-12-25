@@ -1,4 +1,4 @@
-import type { Board } from '@zboard/core';
+import type { Board } from 'zboard-core';
 
 /**
  * Moves the dragged elements on the page, at most once per frame, without a framework's render. It writes

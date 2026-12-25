@@ -1,5 +1,5 @@
 {
-  "name": "zboard-engine",
+  "name": "zboard-core-repo",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -13,14 +13,16 @@
   },
   "scripts": {
     "dev": "npm run dev -w example",
+    "build": "node packages/build.mjs",
     "lint": "node packages/check-imports.mjs",
-    "typecheck": "tsc -p packages/core && tsc -p packages/dom && tsc -p packages/react && tsc -p packages/vue && tsc -p packages/tsconfig.tests.json",
+    "typecheck": "node packages/typecheck.mjs",
     "test": "vitest run --root packages",
     "check": "npm run lint && npm run typecheck && npm test",
     "e2e": "node e2e/example.mjs",
     "pack": "node packages/pack.mjs",
     "test:pack": "node packages/pack.test.mjs",
-    "changeset": "npx --yes @changesets/cli@3.2.0"
+    "changeset": "npx --yes @changesets/cli@3.2.0",
+    "release": "node packages/release.mjs"
   },
   "devDependencies": {
     "happy-dom": "21.0.4",
