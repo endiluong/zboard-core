@@ -27,7 +27,7 @@ On an iPad, a ZBoard board with 11,000 cards stuttered badly when zoomed out. Mo
 Two ideas did it, both borrowed from games:
 
 1. **Movement skips the framework.** A drag, a resize or a pan is written straight to the page once per frame. React hears about it when the gesture starts and when it ends.
-2. **You only pay for what you see.** Zoomed out, ZBoard used to draw up to 3,865 cards to show a few hundred. Now it asks a [spatial index](#thousands-of-cards) which ones are near the screen, and draws at most 549.
+2. **You only pay for what you see.** Zoomed out on that iPad, ZBoard used to draw up to 3,865 cards to show a few hundred. Now it asks a [spatial index](#thousands-of-cards) which ones are near the screen, and draws at most 549.
 
 The first is what this engine does for you. The second made most of the difference on the iPad. It is ZBoard's own code, built on the engine's index.
 
@@ -215,7 +215,7 @@ function inView({ view }: BoardState, screen: { w: number; h: number }): string[
 
 - **Engine work and size:** `media/bench.mjs` in the repo, in Node 22 on a cloud machine. A pan or a drag of 1 card takes about 3 µs a move, a drag of 100 cards about 6.
 - **React renders:** the board in the picture above, 275 cards, a drag of 150 moves.
-- **iPad:** ZBoard with 10,000 notes and 1,000 pictures, Safari 27, 60 Hz, one run before and one after.
+- **iPad:** ZBoard with 10,000 notes and 1,000 pictures, Safari 27, 60 Hz, one run before and one after. The one after was the first run on a freshly made board, and ZBoard has become faster at this since.
 - **Desktop:** the same ZBoard board in headless Chromium on a Windows PC. In all 8 tests no frame came late, also when dragging 100 cards at once (median of 3 runs).
 
 ## Versions
