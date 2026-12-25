@@ -1,6 +1,6 @@
 // Pack tight without a browser: made-up cards, real maths.
 import { expect, test } from 'vitest';
-import { packTight, unitsOf, type Rect } from '@scope/board-core';
+import { packTight, unitsOf, type Rect } from '@zboard/core';
 
 const check = (ok: boolean, name: string, extra?: unknown) => expect(ok, extra === undefined ? name : `${name} (${JSON.stringify(extra)})`).toBe(true);
 const GAP = 24;

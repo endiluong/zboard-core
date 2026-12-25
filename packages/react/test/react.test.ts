@@ -2,9 +2,9 @@
 import { act, createElement as h, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, test } from 'vitest';
-import { createBoard, type BoardElement } from '@scope/board-core';
-import { pageHost } from '@scope/board-dom';
-import { BoardProvider, Canvas, defineElementTypes, Host, Slot, useBoard, useBoardApi, useBoardEvent } from '@scope/board-react';
+import { createBoard, type BoardElement } from '@zboard/core';
+import { pageHost } from '@zboard/dom';
+import { BoardProvider, Canvas, defineElementTypes, Host, Slot, useBoard, useBoardApi, useBoardEvent } from '@zboard/react';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const el = (id: string): BoardElement => ({ id, type: 'note', x: 0, y: 0, w: 240, h: null, z: 0, parent: null, order: null });

@@ -1,4 +1,4 @@
-import type { Board, PointerInput } from '@scope/board-core';
+import type { Board, PointerInput } from '@zboard/core';
 
 const TYPES = ['mouse', 'pen', 'touch'] as const;
 

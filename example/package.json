@@ -1,5 +1,5 @@
 {
-  "name": "@scope/example",
+  "name": "@zboard/example",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,10 +9,10 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@scope/board-core": "0.0.0",
-    "@scope/board-dom": "0.0.0",
-    "@scope/board-react": "0.0.0",
-    "@scope/board-vue": "0.0.0",
+    "@zboard/core": "0.1.0",
+    "@zboard/dom": "0.1.0",
+    "@zboard/react": "0.1.0",
+    "@zboard/vue": "0.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "vue": "^3.5.48"

@@ -1,18 +1,18 @@
-# board-dom
+# @zboard/dom
 
-The browser side of [`board-core`](../board-core/README.md), without a framework: it hands mouse, pen, touch and wheel events to the board, and moves elements on the page once per frame.
+The browser side of [`@zboard/core`](https://github.com/endiluong/zboard-engine/tree/main/packages/core), without a framework: it hands mouse, pen, touch and wheel events to the board, and moves elements on the page once per frame.
 
-> Not on npm yet, and the names are placeholders: `@scope` becomes the real scope at the first release.
+> Not on npm yet. Until then, build and install the `.tgz` files: see the [repository](https://github.com/endiluong/zboard-engine#install).
 
 ```sh
-npm install @scope/board-core @scope/board-dom
+npm install @zboard/core @zboard/dom
 ```
 
-`board-react` and `board-vue` do all of this for you. Without them:
+`@zboard/react` and `@zboard/vue` do all of this for you. Without them:
 
 ```ts
-import { createBoard } from '@scope/board-core';
-import { connectPage, drawView, elementNodes, elementStyle, listenWheel, pageHost, shownElements } from '@scope/board-dom';
+import { createBoard } from '@zboard/core';
+import { connectPage, drawView, elementNodes, elementStyle, listenWheel, pageHost, shownElements } from '@zboard/dom';
 
 const canvas = document.querySelector<HTMLElement>('.canvas')!;
 const world = canvas.querySelector<HTMLElement>('.world')!;
@@ -60,7 +60,11 @@ Buttons, links and text fields keep their own presses. For anything else, write 
 
 | Package | For |
 | --- | --- |
-| `@scope/board-core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| `@scope/board-dom` | The browser side: events in, smooth movement out. No framework. |
-| `@scope/board-react` | React components and hooks. |
-| `@scope/board-vue` | Vue components and composables. |
+| `@zboard/core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
+| `@zboard/dom` | The browser side: events in, smooth movement out. No framework. |
+| `@zboard/react` | React components and hooks. |
+| `@zboard/vue` | Vue components and composables. |
+
+## License
+
+MIT

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
-import type { Board, BoardEvents, BoardState } from '@scope/board-core';
+import type { Board, BoardEvents, BoardState } from '@zboard/core';
 import { useBoardApi } from './context.ts';
 
 /**

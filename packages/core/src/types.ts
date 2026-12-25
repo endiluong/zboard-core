@@ -1,5 +1,4 @@
-// The core's public types. Only what works today is declared: the rest of section 3.2 of
-// docs/engine-extract-plan.md is added by the step that implements it.
+// The core's public types. Only what works today is declared.
 import type { Limits } from './config/limits.ts';
 import type { Timings } from './config/timings.ts';
 import type { Undo } from './store/undo.ts';
@@ -87,7 +86,7 @@ export interface Transient {
   readonly resize: { readonly sizes: ReadonlyMap<string, { w: number }> } | null;
 }
 
-/** A pointer event as a plain object. board-dom makes them from the browser's. */
+/** A pointer event as a plain object. @zboard/dom makes them from the browser's. */
 export interface PointerInput {
   pointerId: number;
   pointerType: 'mouse' | 'pen' | 'touch';

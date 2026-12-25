@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { createBoard, type BoardElement } from '@scope/board-core';
+import { createBoard, type BoardElement } from '@zboard/core';
 
 const el = (id: string, more: Partial<BoardElement> = {}): BoardElement => ({ id, type: 'note', x: 0, y: 0, w: 240, h: null, z: 0, parent: null, order: null, ...more });
 const make = (...ids: string[]) => createBoard({ elements: ids.map((id) => el(id)) });

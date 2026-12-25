@@ -1,4 +1,4 @@
-import type { Rect } from '@scope/board-core';
+import type { Rect } from '@zboard/core';
 
 /**
  * An element's box in world px, counted from `world` through every positioned parent. Offsets and not

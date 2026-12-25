@@ -1,5 +1,5 @@
-// Builds the packages the way npm would get them: plain JavaScript with types, one .tgz each. ZBoard itself
-// never needs this: its builds read the TypeScript source.
+// Builds the packages the way npm would get them: plain JavaScript with types, one .tgz each. The
+// tests and the example never need this: they read the TypeScript source.
 //   node packages/pack.mjs [folder]     the .tgz files go there (default: packages/dist)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const home = path.dirname(fileURLToPath(import.meta.url));
 // Each is built against the ones before it as they were just built, so their published types are checked too.
-export const PACKAGES = ['board-core', 'board-dom', 'board-react', 'board-vue'];
+export const PACKAGES = ['core', 'dom', 'react', 'vue'];
 
 const run = (file, args, cwd) => execFileSync(process.execPath, [file, ...args], { cwd, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
 const TSC = path.join(home, '../node_modules/typescript/bin/tsc');
@@ -31,6 +31,7 @@ export function pack(to) {
     const stage = path.join(to, name);
     fs.cpSync(dist, path.join(stage, 'dist'), { recursive: true });
     fs.copyFileSync(path.join(from, 'README.md'), path.join(stage, 'README.md'));
+    fs.copyFileSync(path.join(home, '../LICENSE'), path.join(stage, 'LICENSE'));
     fs.writeFileSync(path.join(stage, 'package.json'), JSON.stringify(published(JSON.parse(fs.readFileSync(path.join(from, 'package.json'), 'utf8'))), null, 2) + '\n');
     const [{ filename, size, files }] = Object.values(JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', to], { cwd: stage, encoding: 'utf8', shell: process.platform === 'win32' })));
     fs.rmSync(stage, { recursive: true });

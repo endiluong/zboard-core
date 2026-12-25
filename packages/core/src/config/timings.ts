@@ -1,7 +1,7 @@
 import { given } from './given.ts';
 
 // When things happen: every tuned number of the input code, with its reason. The values are
-// zboard's own.
+// ZBoard's own (the app this engine comes from).
 export interface Timings {
   hold: number;
   holdEmpty: number;

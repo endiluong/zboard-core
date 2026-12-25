@@ -1,4 +1,4 @@
-import type { Board } from '@scope/board-core';
+import type { Board } from '@zboard/core';
 import { followPointers, pointerInput } from './events.ts';
 import { drawDrag } from './fast-path/drag.ts';
 import { drawResize } from './fast-path/resize.ts';

@@ -1,5 +1,5 @@
 import { createContext, createElement, useContext, type ReactNode } from 'react';
-import type { Board } from '@scope/board-core';
+import type { Board } from '@zboard/core';
 
 const BoardContext = createContext<Board | null>(null);
 

@@ -1,6 +1,6 @@
 import { createElement as h, memo, useCallback, useMemo, type ReactNode } from 'react';
-import type { Board, BoardElement } from '@scope/board-core';
-import { elementStyle, shownElements, type ElementNodes } from '@scope/board-dom';
+import type { Board, BoardElement } from '@zboard/core';
+import { elementStyle, shownElements, type ElementNodes } from '@zboard/dom';
 import { useBoard } from './hooks.ts';
 
 export type RenderElement = (element: BoardElement, state: { selected: boolean }) => ReactNode;

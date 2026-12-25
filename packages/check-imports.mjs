@@ -1,20 +1,20 @@
-// The packages' import rules (docs/engine-extract-plan.md, 3.1 rule 6). Dependencies go one way:
-//   board-react, board-vue -> board-dom -> board-core
-// so the core has no DOM library and neither it nor board-dom can depend on React or Vue. A package is
-// used by its name only, never by a path into its files, by the other packages and by the web app.
+// The packages' import rules (see CLAUDE.md). Dependencies go one way:
+//   react, vue -> dom -> core
+// so the core has no DOM library and neither it nor dom can depend on React or Vue. A package is
+// used by its name only, never by a path into its files, by the other packages and by the example app.
 //   node packages/check-imports.mjs     exit code 1 and one line per broken rule
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSync } from 'vite';
 
-const SCOPE = '@scope/';
+const SCOPE = '@zboard/';
 // What each package's src/ may import, besides its own files. A new package needs a line here.
 export const MAY_IMPORT = {
-  'board-core': [],
-  'board-dom': ['@scope/board-core'],
-  'board-react': ['@scope/board-core', '@scope/board-dom', 'react', 'react-dom'],
-  'board-vue': ['@scope/board-core', '@scope/board-dom', 'vue'],
+  core: [],
+  dom: ['@zboard/core'],
+  react: ['@zboard/core', '@zboard/dom', 'react', 'react-dom'],
+  vue: ['@zboard/core', '@zboard/dom', 'vue'],
 };
 
 // import ... from 'x', export ... from 'x', import 'x' and import('x'), read by Vite's own parser, so text
@@ -31,7 +31,7 @@ function importsOf(file, code) {
 }
 const nameOf = (spec) => spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/');
 
-/** files: { 'packages/board-core/src/a.ts': code, 'web/src/b.jsx': code }. Answers the broken rules. */
+/** files: { 'packages/core/src/a.ts': code, 'example/App.tsx': code }. Answers the broken rules. */
 export function checkImports(files) {
   const broken = [];
   for (const [file, code] of Object.entries(files)) {
@@ -61,19 +61,19 @@ export function checkImports(files) {
   return broken;
 }
 
-function sources(root, dir) {
+function sources(root, dir, recursive = true) {
   const at = path.join(root, dir);
   if (!fs.existsSync(at)) return [];
   return fs
-    .readdirSync(at, { recursive: true, withFileTypes: true })
-    .filter((f) => f.isFile() && /\.(m?[jt]s|[jt]sx)$/.test(f.name)) // no .vue files: board-vue is written without them
+    .readdirSync(at, { recursive, withFileTypes: true })
+    .filter((f) => f.isFile() && /\.(m?[jt]s|[jt]sx)$/.test(f.name)) // no .vue files: vue is written without them
     .map((f) => path.join(f.parentPath, f.name));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const packages = fs.readdirSync(path.join(root, 'packages'), { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(root, 'packages', d.name, 'package.json')));
-  const files = [...packages.flatMap((d) => sources(root, `packages/${d.name}/src`)), ...sources(root, 'web/src')];
+  const files = [...packages.flatMap((d) => sources(root, `packages/${d.name}/src`)), ...sources(root, 'example', false)];
   const broken = checkImports(Object.fromEntries(files.map((f) => [path.relative(root, f).split(path.sep).join('/'), fs.readFileSync(f, 'utf8')])));
   for (const b of broken) console.error(b);
   console.log(`${files.length} files checked, ${broken.length} broken import rules`);

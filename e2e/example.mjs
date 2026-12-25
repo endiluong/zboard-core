@@ -1,13 +1,13 @@
-// The board engine's example app, in React and in Vue (packages/example): pan, zoom, select, drag, resize and undo
-// work the same in both, with nothing of ZBoard in it. Needs no ZBoard server.
-//   npm run build -w packages/example && node e2e/step57-examples.mjs
+// The board engine's example app, in React and in Vue (example/): pan, zoom, select, drag, resize and undo
+// work the same in both, with real mouse, wheel and finger events.
+//   npm run build -w example && npm run e2e
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { center, check, done, drag, launch, sleep } from './lib.mjs';
 
-const dir = process.env.EXAMPLE_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '../packages/example/dist');
+const dir = process.env.EXAMPLE_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '../example/dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const f = path.join(dir, path.normalize(new URL(req.url, 'http://x').pathname));

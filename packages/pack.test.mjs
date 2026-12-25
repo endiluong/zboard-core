@@ -29,29 +29,29 @@ const node = (args) => execFileSync(process.execPath, args, { cwd: tmp, encoding
 try {
   const packed = pack(path.join(tmp, 'tgz'));
   for (const { name, files } of packed) {
-    const odd = files.filter((f) => !/^(package\.json|README\.md|dist\/.+\.(js|d\.ts))$/.test(f));
-    check(!odd.length && files.includes('README.md'), `${name}: only its build, README and package.json go to npm`, odd.join());
+    const odd = files.filter((f) => !/^(package\.json|README\.md|LICENSE|dist\/.+\.(js|d\.ts))$/.test(f));
+    check(!odd.length && files.includes('README.md') && files.includes('LICENSE'), `${name}: only its build, README, license and package.json go to npm`, odd.join());
   }
 
-  const { devDependencies: react } = json(path.join(home, 'board-react/package.json'));
-  const { devDependencies: vue } = json(path.join(home, 'board-vue/package.json'));
+  const { devDependencies: react } = json(path.join(home, 'react/package.json'));
+  const { devDependencies: vue } = json(path.join(home, 'vue/package.json'));
   fs.writeFileSync(
     path.join(tmp, 'package.json'),
     JSON.stringify({
       private: true,
       type: 'module',
-      dependencies: { ...Object.fromEntries(packed.map((p) => [`@scope/${p.name}`, `file:${p.file}`])), ...react, vue: vue.vue },
+      dependencies: { ...Object.fromEntries(packed.map((p) => [`@zboard/${p.name}`, `file:${p.file}`])), ...react, vue: vue.vue },
     })
   );
   execFileSync('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: tmp, stdio: 'inherit', shell: process.platform === 'win32' });
   for (const name of PACKAGES) {
-    const text = fs.readFileSync(path.join(tmp, 'node_modules/@scope', name, 'package.json'), 'utf8');
+    const text = fs.readFileSync(path.join(tmp, 'node_modules/@zboard', name, 'package.json'), 'utf8');
     check(!text.includes('zb-source') && !text.includes('devDependencies'), `${name}: its package.json has nothing of this repo in it`);
   }
 
   attempt('they load in plain Node, and the core works there', () => {
-    const code = `import { createBoard } from '@scope/board-core';
-      for (const name of ${JSON.stringify(PACKAGES)}) if (!Object.keys(await import('@scope/' + name)).length) throw new Error(name + ' is empty');
+    const code = `import { createBoard } from '@zboard/core';
+      for (const name of ${JSON.stringify(PACKAGES)}) if (!Object.keys(await import('@zboard/' + name)).length) throw new Error(name + ' is empty');
       const b = createBoard({ elements: [{ id: 'a' }] });
       b.selectAll();
       if (b.getState().selection.size !== 1) throw new Error('nothing selected');`;
@@ -69,10 +69,10 @@ try {
     attempt(`the READMEs' code compiles against the published types (${moduleResolution})`, () => node([path.join(home, '../node_modules/typescript/bin/tsc')]));
   }
 
-  // The example app is what the READMEs show, so what e2e/step57-examples.mjs proves of it holds for them.
-  for (const [name, file] of [['board-react', 'App.tsx'], ['board-vue', 'App.vue']]) {
+  // The example app is what the READMEs show, so what e2e/example.mjs proves of it holds for them.
+  for (const [name, file] of [['react', 'App.tsx'], ['vue', 'App.vue']]) {
     const readme = fs.readFileSync(path.join(home, name, 'README.md'), 'utf8');
-    for (const shown of [file, 'board.css']) check(readme.includes(fs.readFileSync(path.join(home, 'example', shown), 'utf8').trim()), `${name}: its README shows example/${shown} as it is`);
+    for (const shown of [file, 'board.css']) check(readme.includes(fs.readFileSync(path.join(home, '../example', shown), 'utf8').trim()), `${name}: its README shows example/${shown} as it is`);
   }
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });

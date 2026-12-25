@@ -1,5 +1,5 @@
 import { Fragment, createContext, createElement as h, useContext, useMemo, type ReactNode } from 'react';
-import { checkLayout, type Layout } from '@scope/board-core';
+import { checkLayout, type Layout } from '@zboard/core';
 
 type Parts = Readonly<Record<string, ReactNode>>;
 const HostContext = createContext<{ layout: Layout; parts: Parts } | null>(null);

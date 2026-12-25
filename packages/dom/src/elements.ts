@@ -1,4 +1,4 @@
-import { bornOrder, type BoardElement, type BoardState } from '@scope/board-core';
+import { bornOrder, type BoardElement, type BoardState } from '@zboard/core';
 
 /** What a canvas draws itself: the elements that aren't inside another one, as they look now, oldest first (see bornOrder). */
 export function shownElements({ elements, dragging }: Pick<BoardState, 'elements' | 'dragging'>): BoardElement[] {

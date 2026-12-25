@@ -1,6 +1,6 @@
 // Mouse and pen, with the steps and numbers of the code zboard had before this package.
 import { expect, test, vi } from 'vitest';
-import { createBoard, dragSet, type BoardElement, type BoardEvents, type BoardOptions, type Carried, type DropTarget, type Hit, type PointerInput } from '@scope/board-core';
+import { createBoard, dragSet, type BoardElement, type BoardEvents, type BoardOptions, type Carried, type DropTarget, type Hit, type PointerInput } from '@zboard/core';
 
 const el = (id: string, more: Partial<BoardElement> = {}): BoardElement => ({ id, type: 'note', x: 0, y: 0, w: 200, h: null, z: 0, parent: null, order: null, ...more });
 const at = (clientX: number, clientY = 0, more: Partial<PointerInput> = {}): PointerInput => ({ pointerId: 1, pointerType: 'mouse', clientX, clientY, button: 0, shiftKey: false, ctrlKey: false, metaKey: false, altKey: false, time: 0, ...more });

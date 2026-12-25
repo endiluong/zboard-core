@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { createBoard } from '@scope/board-core';
-import { pageHost } from '@scope/board-dom';
-import { BoardCanvas, useBoard, useBoardEvent } from '@scope/board-vue';
+import { createBoard } from '@zboard/core';
+import { pageHost } from '@zboard/dom';
+import { BoardCanvas, useBoard, useBoardEvent } from '@zboard/vue';
 import './board.css';
 
 // The board knows where things are. What is in them stays yours, by id.

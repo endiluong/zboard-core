@@ -1,6 +1,6 @@
 import { createElement as h, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';
-import type { Board } from '@scope/board-core';
-import { connectPage, dotsLayer, drawView, elementNodes, listenWheel, redrawSharp } from '@scope/board-dom';
+import type { Board } from '@zboard/core';
+import { connectPage, dotsLayer, drawView, elementNodes, listenWheel, redrawSharp } from '@zboard/dom';
 import { useBoardApi } from './context.ts';
 import { Elements, type RenderElement } from './elements.ts';
 import { useBoard } from './hooks.ts';

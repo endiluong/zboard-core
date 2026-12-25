@@ -1,4 +1,4 @@
-import type { Board, Rect } from '@scope/board-core';
+import type { Board, Rect } from '@zboard/core';
 import { boxIn } from './box.ts';
 
 export interface ElementNodes {
