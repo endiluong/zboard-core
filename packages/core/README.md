@@ -190,29 +190,42 @@ For Space, your app calls `board.setSpacePan(true)` while the key is down.
 
 ## Thousands of cards
 
-Give the board all of them, but draw only the ones in view. `createSpatialIndex` finds those without going through the whole board:
+Give the board all of them, but draw only the ones near the screen. `createSpatialIndex` finds those without going through the whole board:
 
 ```ts
-import { createSpatialIndex, type BoardState } from 'zboard-core';
+import { createSpatialIndex, type Board } from 'zboard-core';
 
-const index = createSpatialIndex();
-let known: BoardState['elements'] = new Map();
+/** Calls draw with the ids near the screen, each time they may have changed. Answers the function that stops it. */
+export function watchVisible(board: Board, screen: () => { w: number; h: number }, draw: (ids: string[]) => void): () => void {
+  const index = createSpatialIndex();
+  let { elements, rects } = board.getState();
+  const add = (id: string) => {
+    const el = elements.get(id)!;
+    const { w, h } = rects.get(id) ?? { w: el.w, h: el.h ?? 200 };
+    index.set(id, { x: el.x, y: el.y, w, h });
+  };
+  for (const id of elements.keys()) add(id);
 
-/** Call it when `elements` or `rects` changed. */
-function remember({ elements, rects }: BoardState) {
-  for (const id of known.keys()) if (!elements.has(id)) index.delete(id);
-  known = elements;
-  for (const el of elements.values()) {
-    const { w, h } = rects.get(el.id) ?? { w: el.w, h: el.h ?? 200 };
-    index.set(el.id, { x: el.x, y: el.y, w, h });
+  function update() {
+    const old = { elements, rects };
+    ({ elements, rects } = board.getState());
+    if (elements !== old.elements || rects !== old.rects) {
+      for (const id of old.elements.keys()) if (!elements.has(id)) index.delete(id);
+      // What didn't change is the same object.
+      for (const [id, el] of elements) if (el !== old.elements.get(id) || rects.get(id) !== old.rects.get(id)) add(id);
+    }
+    const { x, y, s } = board.getTransient().view; // where the board is now, also in the middle of a pan
+    const { w, h } = screen();
+    const margin = 200; // screen px, so a card is there before it comes into view
+    draw(index.near({ x: (-x - margin) / s, y: (-y - margin) / s, w: (w + 2 * margin) / s, h: (h + 2 * margin) / s }));
   }
-}
-
-/** The ids to draw on a screen this big. */
-function inView({ view }: BoardState, screen: { w: number; h: number }): string[] {
-  return index.near({ x: -view.x / view.s, y: -view.y / view.s, w: screen.w / view.s, h: screen.h / view.s });
+  update();
+  const stops = [board.subscribe(update), board.subscribeFrame(update)];
+  return () => stops.forEach((stop) => stop());
 }
 ```
+
+In `draw`, compare the ids with the ones you drew last, and keep the cards that are being dragged. The canvases of the React and Vue packages can't leave cards out yet. In React, leave out `renderElement`, draw the cards yourself in `layers`, and connect the pointers with `connectPage` and `elementNodes` from `zboard-core-dom`. In Vue, build the canvas yourself on `zboard-core-dom`.
 
 ## How it was measured
 

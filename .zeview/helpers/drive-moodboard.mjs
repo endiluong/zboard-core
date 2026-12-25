@@ -1,21 +1,23 @@
 #!/usr/bin/env node
 // Drives the moodboard example like a user, with screenshots: drag, a line between two cards, a selection box, undo,
 // resize, and zoom out. Prints PASS or FAIL lines and FAILS=<n>.
-//   ZB_URL=http://127.0.0.1:<port> OUT=<folder> node .zeview/helpers/drive-moodboard.mjs
+//   npm run build -w example && node .zeview/helpers/drive-moodboard.mjs
+//   ZB_URL=http://127.0.0.1:<port>     an example that runs already (default: serves the build itself)
+//   OUT=<folder>                       for the screenshots (default: none)
 import fs from 'node:fs';
 import path from 'node:path';
-import { center, check, done, drag, launch, sleep } from '../../e2e/lib.mjs';
+import { center, check, done, drag, launch, serveExample, sleep } from '../../e2e/lib.mjs';
 
 const { ZB_URL, OUT } = process.env;
-if (!ZB_URL || !OUT) throw new Error('Set ZB_URL and OUT');
-fs.mkdirSync(OUT, { recursive: true });
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
+const { url, close } = ZB_URL ? { url: ZB_URL, close() {} } : await serveExample();
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
-await page.goto(`${ZB_URL}/moodboard.html`);
+await page.goto(`${url}/moodboard.html`);
 const card = (id) => page.locator(`[data-element-id="${id}"]`);
-const shot = (name) => page.screenshot({ path: path.join(OUT, `${name}.png`) });
+const shot = async (name) => OUT && page.screenshot({ path: path.join(OUT, `${name}.png`) });
 const near = (a, b) => Math.abs(a - b) < 2;
 await card('stove').waitFor();
 await sleep(500); // it moves to the board in the middle once the cards are measured
@@ -82,4 +84,5 @@ const small = await card('stove').boundingBox();
 check(small.width < 60, 'Fit shows the whole canvas', String(small.width));
 check(!errors.length, 'no errors on the page', errors.join(' | '));
 await browser.close();
+close();
 done();
