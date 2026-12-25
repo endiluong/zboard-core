@@ -11,7 +11,7 @@
 | **0** | cards rendered by React for the moves of a drag, however far you pull |
 | **Under 10 µs** | of engine work for a pointer move, on a board of 10,000 elements |
 | **15 kB** | gzipped, for the core, the browser side and the React package together |
-| **0** | dependencies |
+| **0** | dependencies of the core |
 
 - **Headless:** a card is your own HTML, React or Vue component, so it can look like anything.
 - **Any framework, or none:** plain TypeScript. It also runs in Node.
@@ -26,10 +26,10 @@ On an iPad, a ZBoard board with 11,000 cards stuttered badly when zoomed out. Mo
 
 Two ideas did it, both borrowed from games:
 
-1. **Movement skips the framework.** A drag, pan or zoom is written straight to the page once per frame. React hears about it when the gesture starts and when it ends.
+1. **Movement skips the framework.** A drag, a resize or a pan is written straight to the page once per frame. React hears about it when the gesture starts and when it ends.
 2. **You only pay for what you see.** Zoomed out, ZBoard used to draw up to 3,865 cards to show a few hundred. Now it asks a [spatial index](#thousands-of-cards) which ones are near the screen, and draws at most 549.
 
-The first is what this engine does for you. The second is ZBoard's own code, built on the engine's index.
+The first is what this engine does for you. The second made most of the difference on the iPad. It is ZBoard's own code, built on the engine's index.
 
 ## Which package do I need?
 
