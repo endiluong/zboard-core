@@ -4,14 +4,14 @@ A headless infinite canvas engine for whiteboards and moodboards: pan, zoom, dra
 
 It comes from ZBoard, a moodboard app, and is written in TypeScript. The core has no dependencies.
 
-| Package | For |
-| --- | --- |
-| [`zboard-core`](packages/core/README.md) | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| [`zboard-core-dom`](packages/dom/README.md) | The browser side: events in, smooth movement out. No framework. |
-| [`zboard-core-react`](packages/react/README.md) | React components and hooks. |
-| [`zboard-core-vue`](packages/vue/README.md) | Vue components and composables. |
+| Package | For | On npm |
+| --- | --- | --- |
+| [`zboard-core`](packages/core/README.md) | The engine: state, gestures, selection, undo. No DOM, no dependencies. | [yes](https://www.npmjs.com/package/zboard-core) |
+| [`zboard-core-dom`](packages/dom/README.md) | The browser side: events in, smooth movement out. No framework. | [yes](https://www.npmjs.com/package/zboard-core-dom) |
+| [`zboard-core-react`](packages/react/README.md) | React components and hooks. | [yes](https://www.npmjs.com/package/zboard-core-react) |
+| [`zboard-core-vue`](packages/vue/README.md) | Vue components and composables. | not yet |
 
-The React and Vue READMEs each have a whole small board to copy. It is the app in [`example/`](example).
+**New here?** Read [how a board works](packages/core/README.md#how-it-works), then copy the whole small board from the [React](packages/react/README.md) or [Vue](packages/vue/README.md) README.
 
 ## Install
 
@@ -21,15 +21,27 @@ For React:
 npm install zboard-core zboard-core-dom zboard-core-react
 ```
 
-> Not on npm yet. Until then, build the `.tgz` files and install those (the last line needs bash or zsh):
->
-> ```bash
-> git clone https://github.com/endiluong/zboard-core && cd zboard-core
-> npm ci && npm run pack        # writes packages/dist/*.tgz
->
-> cd ../your-app
-> npm install ../zboard-core/packages/dist/zboard-core-{0,dom,react}*.tgz
-> ```
+Vue isn't on npm yet. Until then, build the `.tgz` file and install that:
+
+```bash
+git clone https://github.com/endiluong/zboard-core && cd zboard-core
+npm ci && npm run pack        # writes packages/dist/*.tgz
+
+cd ../your-app
+npm install zboard-core zboard-core-dom ../zboard-core/packages/dist/zboard-core-vue-*.tgz
+```
+
+## What is in this repo
+
+| Folder | What |
+| --- | --- |
+| `packages/core`, `dom`, `react`, `vue` | One npm package each, with its own version, README, changelog and tests. |
+| `packages/*.mjs` | The scripts that build, check, pack and release them. |
+| `example/` | The small board from the READMEs, in React and in Vue. |
+| `e2e/` | Tries the example in a real browser. |
+| `.changeset/` | Notes about changes that are not released yet. |
+
+The packages depend on each other one way only: `react` and `vue` use `dom`, and `dom` uses `core`. `npm run lint` checks it.
 
 ## Work on it
 

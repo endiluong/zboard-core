@@ -1,8 +1,8 @@
 {
   "name": "zboard-core-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "React components and hooks for an infinite canvas: whiteboards and moodboards with pan, zoom, drag, resize and undo, drawn with your own components.",
+  "description": "React infinite canvas for whiteboards and moodboards. Components and hooks to pan, zoom, drag, resize and select your own React components, with undo and touch support.",
   "keywords": [
     "infinite-canvas",
     "whiteboard",
@@ -38,8 +38,8 @@
     }
   },
   "dependencies": {
-    "zboard-core": "^0.1.0",
-    "zboard-core-dom": "^0.1.0"
+    "zboard-core": "^0.1.1",
+    "zboard-core-dom": "^0.1.1"
   },
   "peerDependencies": {
     "react": ">=18"

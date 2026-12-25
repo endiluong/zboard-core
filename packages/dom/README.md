@@ -1,6 +1,6 @@
 # zboard-core-dom
 
-The browser side of [`zboard-core`](https://github.com/endiluong/zboard-core/tree/main/packages/core), without a framework: it hands mouse, pen, touch and wheel events to the board, and moves elements on the page once per frame.
+The browser side of [`zboard-core`](https://www.npmjs.com/package/zboard-core), without a framework: it hands mouse, pen, touch and wheel events to the board, and moves elements on the page once per frame.
 
 ```sh
 npm install zboard-core zboard-core-dom
@@ -58,10 +58,10 @@ Buttons, links and text fields keep their own presses. For anything else, write 
 
 | Package | For |
 | --- | --- |
-| `zboard-core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| `zboard-core-dom` | The browser side: events in, smooth movement out. No framework. |
-| `zboard-core-react` | React components and hooks. |
-| `zboard-core-vue` | Vue components and composables. |
+| [`zboard-core`](https://www.npmjs.com/package/zboard-core) | The engine: state, gestures, selection, undo. Its README explains how a board works. |
+| [`zboard-core-dom`](https://www.npmjs.com/package/zboard-core-dom) | The browser side: events in, smooth movement out. No framework. |
+| [`zboard-core-react`](https://www.npmjs.com/package/zboard-core-react) | React components and hooks. |
+| `zboard-core-vue` | Vue components and composables. Not on npm yet. |
 
 ## License
 

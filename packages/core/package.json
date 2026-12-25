@@ -1,8 +1,8 @@
 {
   "name": "zboard-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "Headless infinite canvas engine for whiteboards and moodboards: pan, zoom, drag, resize, selection and undo. Framework-agnostic TypeScript, zero dependencies.",
+  "description": "Headless infinite canvas engine for whiteboards and moodboards. Pan, zoom, drag, resize, select and undo with mouse, pen and touch. TypeScript, no dependencies, works with any framework.",
   "keywords": [
     "infinite-canvas",
     "whiteboard",
