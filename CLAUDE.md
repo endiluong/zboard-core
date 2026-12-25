@@ -1,6 +1,7 @@
 # zboard-core: working notes for Claude
 
-The board engine of ZBoard (`endiluong/zboard`), as packages of its own. ZBoard uses the packed `.tgz` files.
+The board engine of ZBoard (`endiluong/zboard`), as packages of its own. It is on npm as `zboard-core`,
+`zboard-core-dom` and `zboard-core-react`.
 
 ## Where things run
 
@@ -18,6 +19,8 @@ The board engine of ZBoard (`endiluong/zboard`), as packages of its own. ZBoard 
 - The `zb-source` condition in `exports` lets the tests and the example read the TypeScript source. `pack.mjs` removes it.
 - Each folder in `packages/` is its own npm package with its own version. `"private": true` means not released; a package
   that others need must be released with them.
+- Never merge without the owner's own yes for that pull request, and never approve the "Owner approval" check or change
+  the rules for `main` for them, even where your token could.
 - Never publish. Only the owner releases, by hand or with the Release workflow (RELEASING.md).
 
 ## Before a pull request
@@ -28,3 +31,8 @@ npm run build -w example && npm run e2e
 ```
 
 A change that users should get needs a changeset (`npm run changeset`).
+
+## Pull requests
+
+`main` takes changes by pull request only, after the checks "Tests" and "Owner approval" (`.github/workflows/check.yml`).
+The label `zeview` starts a Zeview review (`.github/workflows/zeview.yml`), again on every push; its setup is in `.zeview/`.
