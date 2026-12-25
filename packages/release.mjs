@@ -32,6 +32,7 @@ if (isMain(import.meta.url)) {
   const args = process.argv.slice(2);
   // npm keeps the flag for itself when the -- before it is forgotten, and only says so here.
   const dry = args.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
+  delete process.env.npm_config_dry_run; // or npm pack would write no files
   const git = (...a) => execFileSync('git', a, { cwd: home, encoding: 'utf8' }).trim();
   const packages = readPackages();
   const todo = await plan(packages, args.filter((a) => a !== '--dry-run'), onNpm);
