@@ -1,6 +1,9 @@
 // What the browser check needs: a browser, a mouse drag, and PASS or FAIL lines.
 //   PW_CHANNEL=chromium|chrome|msedge     which browser (default: chromium, from npx playwright-core install chromium)
 //   PW_BROWSER=<path>                     or this browser file
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
 import { chromium } from 'playwright-core';
 
 let fails = 0;
@@ -29,3 +32,16 @@ export async function center(locator) {
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+/** Serves the built example (npm run build -w example), or the folder in EXAMPLE_DIR. */
+export async function serveExample(dir = process.env.EXAMPLE_DIR || path.join(import.meta.dirname, '../example/dist')) {
+  const server = http.createServer((req, res) => {
+    const f = path.join(dir, path.normalize(new URL(req.url, 'http://x').pathname));
+    if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return res.writeHead(404).end();
+    res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  });
+  await new Promise((ready) => server.listen(0, ready));
+  return { url: `http://localhost:${server.address().port}`, close: () => server.close() };
+}

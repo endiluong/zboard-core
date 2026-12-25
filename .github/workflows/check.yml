@@ -66,7 +66,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
-      - run: npm run typecheck -- tests
+      - run: npm run typecheck -- tests example
       - run: npm test -- check-imports build.test
       - name: What npm would get, installed in an empty project
         run: npm run test:pack
@@ -86,3 +86,29 @@ jobs:
       - run: npm run build -w example
       - run: npx playwright-core install --with-deps chromium
       - run: npm run e2e
+
+  # What the rules for main ask for, so a new package needs no change there.
+  tests:
+    name: Tests
+    if: always()
+    needs: [list, package, together, example]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: '[ "$RESULTS" = "success success success success" ]'
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+
+  # Waits until the owner approves this commit: open the run, Review deployments, Approve. The environment "main" asks
+  # for it, in the repository's settings. GitHub doesn't let anyone approve their own pull request, and here the owner
+  # opens them all. A pull request runs its own copy of this file, so this stops mistakes, not someone who may push here
+  # and wants around it: look at changes to this file.
+  approval:
+    name: Owner approval
+    if: github.event_name == 'pull_request'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: main
+    steps:
+      - run: echo "Approved."

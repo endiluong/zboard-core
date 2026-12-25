@@ -1,8 +1,10 @@
 # zboard-core
 
-A headless infinite canvas engine for whiteboards and moodboards: pan, zoom, drag, resize, selection and undo, with mouse, pen and touch. It draws nothing itself, so an element can look like anything. Use it from React, from Vue, or without a framework.
+**The infinite canvas behind a moodboard app, as a library.** Pan, zoom, drag, resize, select, connect and undo, with mouse, pen and touch. You draw the cards; the engine moves them. For React, for Vue, or without a framework.
 
-It comes from ZBoard, a moodboard app, and is written in TypeScript. The core has no dependencies.
+![A moodboard: a card is dragged, a line is pulled between two cards, a group is moved and put back, a picture is resized, and the board zooms out to 275 cards](media/moodboard.gif)
+
+**[Try it live](https://endiluong.github.io/zboard/)** in ZBoard, the app it comes from. The board in the picture is [`example/moodboard.tsx`](example/moodboard.tsx).
 
 | Package | For | On npm |
 | --- | --- | --- |
@@ -37,8 +39,9 @@ npm install zboard-core zboard-core-dom ../zboard-core/packages/dist/zboard-core
 | --- | --- |
 | `packages/core`, `dom`, `react`, `vue` | One npm package each, with its own version, README, changelog and tests. |
 | `packages/*.mjs` | The scripts that build, check, pack and release them. |
-| `example/` | The small board from the READMEs, in React and in Vue. |
+| `example/` | The small board from the READMEs, in React and in Vue, and the moodboard above. |
 | `e2e/` | Tries the example in a real browser. |
+| `media/` | The pictures in the READMEs, and the scripts that make them and measure the numbers. |
 | `.changeset/` | Notes about changes that are not released yet. |
 
 The packages depend on each other one way only: `react` and `vue` use `dom`, and `dom` uses `core`. `npm run lint` checks it.
@@ -49,7 +52,7 @@ Node 22.13 or newer. Each folder in `packages/` is an npm package of its own, wi
 
 ```sh
 npm ci
-npm run dev                   # the example: /react.html and /vue.html
+npm run dev                   # the example: /react.html, /vue.html and /moodboard.html
 npm run build                 # all packages, at the same time where they don't need each other
 npm run build -- react        # one package, and what it needs
 npm run check                 # import rules, types, unit tests

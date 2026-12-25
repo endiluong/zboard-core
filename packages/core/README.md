@@ -1,13 +1,35 @@
 # zboard-core
 
-A headless infinite canvas engine for whiteboards and moodboards. It pans, zooms, drags, resizes, selects and undoes, with mouse, pen and touch. It draws nothing itself, so an element can look like anything you can put on a page.
+**The infinite canvas behind a moodboard app, as a library.** Pan, zoom, drag, resize, select, connect and undo, with mouse, pen and touch. You draw the cards; the engine moves them.
 
-- **Headless:** you draw the elements with your own HTML, React or Vue components.
-- **Any framework, or none:** plain TypeScript with no dependencies. It also runs in Node.
-- **Smooth:** a drag, pan or zoom moves the page directly, without a framework render for every pointer move.
+![A moodboard: a card is dragged, a line is pulled between two cards, a group is moved and put back, a picture is resized, and the board zooms out to 275 cards](https://raw.githubusercontent.com/endiluong/zboard-core/main/media/moodboard.gif)
+
+**[Try it live](https://endiluong.github.io/zboard/)** in ZBoard, the app it comes from, or [run its speed test](https://endiluong.github.io/zboard/?bench=1) on your own device (the first run makes a board of 11,000 cards, which can take a few minutes).
+
+| | |
+| --- | --- |
+| **0** | cards rendered by React for the moves of a drag, however far you pull |
+| **Under 10 µs** | of engine work for each pointer move of a pan or a drag of up to 100 cards, on a board of 10,000 |
+| **15 kB** | gzipped, for the core, the browser side and the React package together |
+| **0** | dependencies of the core |
+
+- **Headless:** a card is your own HTML, React or Vue component, so it can look like anything.
+- **Any framework, or none:** plain TypeScript. It also runs in Node.
+- **Touch done properly:** a quick finger moves the board, a held one picks up a card, two zoom.
 - **Your data stays yours:** the board knows ids, places, sizes and order. Text, pictures and saving belong to your app.
 
-It comes from ZBoard, a moodboard app, where it runs every board.
+## From 7 to 41 updates a second
+
+On an iPad, a ZBoard board with 11,000 cards stuttered badly when zoomed out. Moving it showed about 7 updates a second. After its rebuild on this engine it shows 41, and zooming runs at about 60, as fast as the screen.
+
+![Screen updates per second on an iPad, before and after. Zoom out and back: 44 and 60. Zoom while far out: 41 and 60. Move while far out: 7 and 41.](https://raw.githubusercontent.com/endiluong/zboard-core/main/media/ipad.png)
+
+Two ideas did it, both borrowed from games:
+
+1. **Movement skips the framework.** A drag, a resize or a pan is written straight to the page once per frame. React hears about it when the gesture starts and when it ends.
+2. **You only pay for what you see.** Zoomed out on that iPad, ZBoard used to draw up to 3,865 cards to show a few hundred. Now it asks a [spatial index](#thousands-of-cards) which ones are near the screen, and draws at most 549.
+
+The first is what this engine does for you. The second made most of the difference on the iPad. It is ZBoard's own code, built on the engine's index.
 
 ## Which package do I need?
 
@@ -75,6 +97,8 @@ Keep everything else in your own data, under the same id.
 ### State
 
 `board.getState()` is a snapshot: the elements, the view, the selection and what the pointer is doing. It is never changed afterwards, and what didn't change stays the same object, so `===` tells you what did. `board.subscribe(fn)` calls you after every change.
+
+An element's `x` and `y` say where it is, and `rects` has its measured size. An element with a `parent` gets its place from that one.
 
 What moves with every pointer event is not in there. `board.getTransient()` has it, and `zboard-core-dom` writes it to the page once per frame. This is why a drag doesn't render your components again and again.
 
@@ -162,11 +186,57 @@ For Space, your app calls `board.setSpacePan(true)` while the key is down.
 - Draw your elements, or decide how they look.
 - Save, sync or share a board between people.
 - Freehand drawing, rotating and redo.
-- Leave out what is off the screen. The React and Vue canvases draw every element. With thousands of them, give the board all of them but draw only the ones in view; `createSpatialIndex` finds those quickly.
+- Leave out what is off the screen: the React and Vue canvases draw every element.
 
-## Speed
+## Thousands of cards
 
-In ZBoard, panning a board of 10,000 cards takes the page about 2.5 ms of work per frame (95% of frames, Windows PC). ZBoard draws only the cards near the screen.
+Give the board all of them, but draw only the ones near the screen. `createSpatialIndex` finds those without going through the whole board:
+
+```ts
+import { createSpatialIndex, type Board } from 'zboard-core';
+
+/** Calls draw with the ids near the screen, each time the board changes. Call update when the screen's size does. */
+export function watchVisible(board: Board, screen: () => { w: number; h: number }, draw: (ids: string[]) => void) {
+  const index = createSpatialIndex();
+  let { elements, rects } = board.getState();
+  const add = (id: string) => {
+    const el = elements.get(id)!;
+    if (el.parent && elements.has(el.parent)) return void index.delete(id); // its parent draws it
+    const { w, h } = rects.get(id) ?? { w: el.w, h: el.h ?? 200 };
+    index.set(id, { x: el.x, y: el.y, w, h });
+  };
+  for (const id of elements.keys()) add(id);
+
+  function update() {
+    const old = { elements, rects };
+    ({ elements, rects } = board.getState());
+    if (elements !== old.elements || rects !== old.rects) {
+      for (const id of old.elements.keys()) if (!elements.has(id)) index.delete(id);
+      // What didn't change is the same object.
+      for (const [id, el] of elements) {
+        const parentCame = el.parent && elements.has(el.parent) !== old.elements.has(el.parent);
+        if (el !== old.elements.get(id) || rects.get(id) !== old.rects.get(id) || parentCame) add(id);
+      }
+    }
+    const { x, y, s } = board.getTransient().view; // where the board is now, also in the middle of a pan
+    const { w, h } = screen();
+    const margin = 200; // screen px, so a card is there before it comes into view
+    draw(index.near({ x: (-x - margin) / s, y: (-y - margin) / s, w: (w + 2 * margin) / s, h: (h + 2 * margin) / s }));
+  }
+  update();
+  const stops = [board.subscribe(update), board.subscribeFrame(update)];
+  return { update, stop: () => stops.forEach((stop) => stop()) };
+}
+```
+
+In `draw`, compare the ids with the ones you drew last, and keep the cards that are being dragged. The canvases of the React and Vue packages can't leave cards out yet. In React, leave out `renderElement`, draw the cards yourself in `layers`, and connect the pointers with `connectPage` and `elementNodes` from `zboard-core-dom`. In Vue, build the canvas yourself on `zboard-core-dom`. [Its README](https://github.com/endiluong/zboard-core/tree/main/packages/dom#readme) shows what each card needs, so that the pointer finds it.
+
+## How it was measured
+
+- **Engine work and size:** `media/bench.mjs` in the repo, in Node 22 on a cloud machine. A pan or a drag of 1 card takes about 3 µs a move, a drag of 100 cards about 6.
+- **React renders:** the board in the picture above, 275 cards, a drag of 150 moves.
+- **iPad:** ZBoard with 10,000 notes and 1,000 pictures, Safari 27, 60 Hz, one run before and one after. The one after was the first run on a freshly made board, and ZBoard has become faster at this since.
+- **Desktop:** the same ZBoard board in headless Chromium, in WSL on a Windows PC. No test had a late frame, also not dragging 100 cards at once (median of 3 runs). There is no real screen in such a run, so take it as a check, not as a measurement.
 
 ## Versions
 

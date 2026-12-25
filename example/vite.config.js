@@ -10,5 +10,5 @@ export default defineConfig({
   plugins: [react(), vue()],
   // The packages' TypeScript source, so an example shows what is written now.
   resolve: { conditions: ['zb-source', ...defaultClientConditions] },
-  build: { outDir: 'dist', emptyOutDir: true, rolldownOptions: { input: ['react.html', 'vue.html'].map((f) => path.join(here, f)) } },
+  build: { outDir: 'dist', emptyOutDir: true, rolldownOptions: { input: ['react.html', 'vue.html', 'moodboard.html'].map((f) => path.join(here, f)) } },
 });
