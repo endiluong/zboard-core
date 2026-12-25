@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { createBoard, type BoardElement, type BoardHost, type WheelInput } from '@zboard/core';
+import { createBoard, type BoardElement, type BoardHost, type WheelInput } from 'zboard-core';
 
 const el = (id: string, more: Partial<BoardElement> = {}): BoardElement => ({ id, type: 'note', x: 0, y: 0, w: 240, h: null, z: 0, parent: null, order: null, ...more });
 const wheel = (more: Partial<WheelInput>): WheelInput => ({ clientX: 0, clientY: 0, deltaX: 0, deltaY: 0, deltaMode: 0, shiftKey: false, ctrlKey: false, metaKey: false, ...more });

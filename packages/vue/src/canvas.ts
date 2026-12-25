@@ -1,6 +1,6 @@
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, onUpdated, ref, shallowRef, watch, type PropType, type SlotsType, type VNodeChild } from 'vue';
-import type { Board, BoardElement } from '@zboard/core';
-import { connectPage, dotsLayer, drawView, elementNodes, elementStyle, listenWheel, redrawSharp, shownElements, type ElementNodes } from '@zboard/dom';
+import type { Board, BoardElement } from 'zboard-core';
+import { connectPage, dotsLayer, drawView, elementNodes, elementStyle, listenWheel, redrawSharp, shownElements, type ElementNodes } from 'zboard-core-dom';
 import { useBoard } from './composables.ts';
 import { useBoardApi } from './context.ts';
 

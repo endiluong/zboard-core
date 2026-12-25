@@ -1,4 +1,4 @@
-import type { Board } from '@zboard/core';
+import type { Board } from 'zboard-core';
 
 /**
  * Draws the world sharp again after a zoom. The world is one GPU layer (`will-change: transform` in the app's

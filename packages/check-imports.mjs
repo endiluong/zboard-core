@@ -8,13 +8,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSync } from 'vite';
 
-const SCOPE = '@zboard/';
+const OURS = /^zboard-core(-[a-z]+)?$/;
 // What each package's src/ may import, besides its own files. A new package needs a line here.
 export const MAY_IMPORT = {
   core: [],
-  dom: ['@zboard/core'],
-  react: ['@zboard/core', '@zboard/dom', 'react', 'react-dom'],
-  vue: ['@zboard/core', '@zboard/dom', 'vue'],
+  dom: ['zboard-core'],
+  react: ['zboard-core', 'zboard-core-dom', 'react', 'react-dom'],
+  vue: ['zboard-core', 'zboard-core-dom', 'vue'],
 };
 
 // import ... from 'x', export ... from 'x', import 'x' and import('x'), read by Vite's own parser, so text
@@ -54,7 +54,7 @@ export function checkImports(files) {
         const to = path.posix.join(path.posix.dirname(file), spec);
         const home = pkg ? `packages/${pkg}/src/` : null;
         if (home ? !to.startsWith(home) : to.startsWith('packages/')) broken.push(`${file}: "${spec}" reaches into another folder; import the package by its name`);
-      } else if (spec.startsWith(SCOPE) && spec !== nameOf(spec)) broken.push(`${file}: "${spec}" is not public; import from "${nameOf(spec)}"`);
+      } else if (OURS.test(nameOf(spec)) && spec !== nameOf(spec)) broken.push(`${file}: "${spec}" is not public; import from "${nameOf(spec)}"`);
       else if (pkg && !MAY_IMPORT[pkg].includes(nameOf(spec))) broken.push(`${file}: ${pkg} may not import "${spec}"`);
     }
   }

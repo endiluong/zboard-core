@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { createSpatialIndex, intersects, type Rect } from '@zboard/core';
+import { createSpatialIndex, intersects, type Rect } from 'zboard-core';
 
 const box = (x: number, y: number, w = 240, h = 180): Rect => ({ x, y, w, h });
 const found = (ids: string[]) => ids.sort().join();

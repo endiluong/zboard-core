@@ -1,7 +1,6 @@
 {
-  "name": "@zboard/core",
+  "name": "zboard-core",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Headless infinite canvas engine for whiteboards and moodboards: pan, zoom, drag, resize, selection and undo. Framework-agnostic TypeScript, zero dependencies.",
   "keywords": [
@@ -16,15 +15,18 @@
     "framework-agnostic",
     "typescript"
   ],
-  "homepage": "https://github.com/endiluong/zboard-engine#readme",
-  "bugs": "https://github.com/endiluong/zboard-engine/issues",
+  "homepage": "https://github.com/endiluong/zboard-core#readme",
+  "bugs": "https://github.com/endiluong/zboard-core/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/endiluong/zboard-engine.git",
+    "url": "git+https://github.com/endiluong/zboard-core.git",
     "directory": "packages/core"
   },
   "license": "MIT",
   "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "echo 'Publish with npm run release, see RELEASING.md' && exit 1"
+  },
   "files": [
     "dist"
   ],

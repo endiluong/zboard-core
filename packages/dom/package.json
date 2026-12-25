@@ -1,7 +1,6 @@
 {
-  "name": "@zboard/dom",
+  "name": "zboard-core-dom",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "The infinite canvas engine in a browser: mouse, pen, touch and wheel in, smooth pan, zoom, drag and resize out. No framework.",
   "keywords": [
@@ -17,15 +16,18 @@
     "framework-agnostic",
     "typescript"
   ],
-  "homepage": "https://github.com/endiluong/zboard-engine#readme",
-  "bugs": "https://github.com/endiluong/zboard-engine/issues",
+  "homepage": "https://github.com/endiluong/zboard-core#readme",
+  "bugs": "https://github.com/endiluong/zboard-core/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/endiluong/zboard-engine.git",
+    "url": "git+https://github.com/endiluong/zboard-core.git",
     "directory": "packages/dom"
   },
   "license": "MIT",
   "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "echo 'Publish with npm run release, see RELEASING.md' && exit 1"
+  },
   "files": [
     "dist"
   ],
@@ -37,6 +39,6 @@
     }
   },
   "dependencies": {
-    "@zboard/core": "0.1.0"
+    "zboard-core": "^0.1.0"
   }
 }

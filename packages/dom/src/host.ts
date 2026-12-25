@@ -1,4 +1,4 @@
-import type { BoardHost, Hit } from '@zboard/core';
+import type { BoardHost, Hit } from 'zboard-core';
 
 /** What takes its own presses, inside an element or not. */
 export const CONTROLS = 'input, textarea, select, button, a, video, [contenteditable="true"]';

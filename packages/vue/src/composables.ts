@@ -1,5 +1,5 @@
 import { onScopeDispose, shallowRef, type ShallowRef } from 'vue';
-import type { Board, BoardEvents, BoardState } from '@zboard/core';
+import type { Board, BoardEvents, BoardState } from 'zboard-core';
 import { useBoardApi } from './context.ts';
 
 /**

@@ -1,5 +1,5 @@
 import { inject, provide, type InjectionKey } from 'vue';
-import type { Board } from '@zboard/core';
+import type { Board } from 'zboard-core';
 
 const KEY: InjectionKey<Board> = Symbol('board');
 

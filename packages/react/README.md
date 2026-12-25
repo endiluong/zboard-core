@@ -1,20 +1,18 @@
-# @zboard/react
+# zboard-core-react
 
 React components and hooks for an infinite canvas: whiteboards and moodboards with pan, zoom, drag, resize, selection and undo, drawn with your own components.
 
-> Not on npm yet. Until then, build and install the `.tgz` files: see the [repository](https://github.com/endiluong/zboard-engine#install).
-
 ```sh
-npm install @zboard/core @zboard/dom @zboard/react
+npm install zboard-core zboard-core-dom zboard-core-react
 ```
 
 ## A whole board
 
 ```tsx
 import { useRef, useState } from 'react';
-import { createBoard } from '@zboard/core';
-import { pageHost } from '@zboard/dom';
-import { BoardProvider, Canvas, useBoard, useBoardApi, useBoardEvent, type RenderElement } from '@zboard/react';
+import { createBoard } from 'zboard-core';
+import { pageHost } from 'zboard-core-dom';
+import { BoardProvider, Canvas, useBoard, useBoardApi, useBoardEvent, type RenderElement } from 'zboard-core-react';
 import './board.css';
 
 // The board knows where things are. What is in them stays yours, by id.
@@ -89,10 +87,10 @@ Put `data-handle="resize"` on what should resize an element, and `data-handle="c
 
 | Package | For |
 | --- | --- |
-| `@zboard/core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| `@zboard/dom` | The browser side: events in, smooth movement out. No framework. |
-| `@zboard/react` | React components and hooks. |
-| `@zboard/vue` | Vue components and composables. |
+| `zboard-core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
+| `zboard-core-dom` | The browser side: events in, smooth movement out. No framework. |
+| `zboard-core-react` | React components and hooks. |
+| `zboard-core-vue` | Vue components and composables. |
 
 ## License
 

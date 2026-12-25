@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { DEFAULT_LIMITS, fit, pinch, toWorld, zoomAt, type Point, type View } from '@zboard/core';
+import { DEFAULT_LIMITS, fit, pinch, toWorld, zoomAt, type Point, type View } from 'zboard-core';
 
 const view: View = { x: 120, y: -80, s: 0.5 };
 const toScreen = (v: View, p: Point): Point => ({ x: p.x * v.s + v.x, y: p.y * v.s + v.y });
