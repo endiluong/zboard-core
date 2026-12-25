@@ -17,7 +17,7 @@ A board of 275 made-up cards: 25 moodboards on one canvas. It shows cards of dif
 
 Preconditions: the app runs on `$PORT`.
 
-- **All of them.** Run `ZB_URL=http://127.0.0.1:$PORT OUT=$RUN_DIR/moodboard node .zeview/helpers/drive-moodboard.mjs`. It prints `FAILS=0` and writes five screenshots.
+- **All of them.** Run `ZB_URL=http://127.0.0.1:$PORT OUT=$RUN_DIR/moodboard node e2e/moodboard.mjs`. It prints `FAILS=0` and writes five screenshots.
 - **Look at the lines.** In `2-dragged-and-connected.png` the line ends at the edges of both cards.
 - **Unhappy.** Pull the same line twice: there is still one.
 - **Unhappy.** Let a line go over the empty board: no line stays.
@@ -29,4 +29,4 @@ Preconditions: the app runs on `$PORT`.
 
 ## Checks
 
-- `.zeview/helpers/drive-moodboard.mjs` covers all sub-features. `npm run e2e` runs it too, on a port of its own.
+- `e2e/moodboard.mjs` covers all sub-features. `npm run e2e` runs it too, on a port of its own.

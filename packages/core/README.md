@@ -229,14 +229,14 @@ export function watchVisible(board: Board, screen: () => { w: number; h: number 
 }
 ```
 
-In `draw`, compare the ids with the ones you drew last, and keep the cards that are being dragged. The canvases of the React and Vue packages can't leave cards out yet. In React, leave out `renderElement`, draw the cards yourself in `layers`, and connect the pointers with `connectPage` and `elementNodes` from `zboard-core-dom`. In Vue, build the canvas yourself on `zboard-core-dom`.
+In `draw`, compare the ids with the ones you drew last, and keep the cards that are being dragged. The canvases of the React and Vue packages can't leave cards out yet. In React, leave out `renderElement`, draw the cards yourself in `layers`, and connect the pointers with `connectPage` and `elementNodes` from `zboard-core-dom`. In Vue, build the canvas yourself on `zboard-core-dom`. [Its README](https://github.com/endiluong/zboard-core/tree/main/packages/dom#readme) shows what each card needs, so that the pointer finds it.
 
 ## How it was measured
 
 - **Engine work and size:** `media/bench.mjs` in the repo, in Node 22 on a cloud machine. A pan or a drag of 1 card takes about 3 µs a move, a drag of 100 cards about 6.
 - **React renders:** the board in the picture above, 275 cards, a drag of 150 moves.
 - **iPad:** ZBoard with 10,000 notes and 1,000 pictures, Safari 27, 60 Hz, one run before and one after. The one after was the first run on a freshly made board, and ZBoard has become faster at this since.
-- **Desktop:** the same ZBoard board in headless Chromium on a Windows PC. In all 8 tests no frame came late, also when dragging 100 cards at once (median of 3 runs).
+- **Desktop:** the same ZBoard board in headless Chromium, in WSL on a Windows PC. No test had a late frame, also not dragging 100 cards at once (median of 3 runs). There is no real screen in such a run, so take it as a check, not as a measurement.
 
 ## Versions
 

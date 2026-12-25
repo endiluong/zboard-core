@@ -124,12 +124,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 zeview-plugin/scripts/zeview-gate.py "$PR"
 
+      # Packed: an artifact can't hold names like "test:pack.log".
+      - name: Pack the run's files
+        if: always() && env.PR_OPEN == 'true'
+        run: if [ -d ~/.zeview/runs ]; then tar -czf "$RUNNER_TEMP/zeview-runs.tgz" -C ~/.zeview runs; fi
+
       - uses: actions/upload-artifact@v4
         if: always() && env.PR_OPEN == 'true'
         with:
           name: zeview-runs
           path: |
-            ~/.zeview/runs
+            ${{ runner.temp }}/zeview-runs.tgz
             ${{ runner.temp }}/zeview-transcript.jsonl
           if-no-files-found: ignore
           retention-days: 14

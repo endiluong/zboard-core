@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Drives the moodboard example like a user, with screenshots: drag, a line between two cards, a selection box, undo,
 // resize, and zoom out. Prints PASS or FAIL lines and FAILS=<n>.
-//   npm run build -w example && node .zeview/helpers/drive-moodboard.mjs
+//   npm run build -w example && node e2e/moodboard.mjs
 //   ZB_URL=http://127.0.0.1:<port>     an example that runs already (default: serves the build itself)
 //   OUT=<folder>                       for the screenshots (default: none)
 import fs from 'node:fs';
 import path from 'node:path';
-import { center, check, done, drag, launch, serveExample, sleep } from '../../e2e/lib.mjs';
+import { center, check, done, drag, launch, serveExample, sleep } from './lib.mjs';
 
 const { ZB_URL, OUT } = process.env;
 if (OUT) fs.mkdirSync(OUT, { recursive: true });

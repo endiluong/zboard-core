@@ -49,7 +49,7 @@ npm is prod: read it with `npm view`, never publish, tag or run `npm run release
 
 - Harness: headless Chromium through `e2e/lib.mjs` (`launch`, `drag`, `center`, `check`, `done`). Another browser: `PW_BROWSER=<path>` or `PW_CHANNEL=chrome`. Only if it says that the browser is missing: `npx playwright-core install chromium`.
 - Handles: an element is `[data-element-id="<id>"]`, with `data-selected` while it is selected; `[data-handle="resize"]` and `[data-handle="connect"]` are inside a selected one. The buttons are `100%`, `Fit` and `Undo`. The selection box is `.marquee`, a line `.lines path`.
-- Ready-made: `ZB_URL=http://127.0.0.1:$PORT OUT=$RUN_DIR/moodboard node .zeview/helpers/drive-moodboard.mjs` prints PASS and FAIL lines and takes screenshots.
+- Ready-made: `ZB_URL=http://127.0.0.1:$PORT OUT=$RUN_DIR/moodboard node e2e/moodboard.mjs` prints PASS and FAIL lines and takes screenshots.
 - A change with nothing to see (types, the build, a function): prove it with a test in `packages/<name>/test/`, or a small script against the built package.
 
 ## Evidence
@@ -82,7 +82,7 @@ When `CI=true` (GitHub Actions, `.github/workflows/zeview.yml`):
 | feature | file | linked checks |
 | --- | --- | --- |
 | Gestures on a board, in React and Vue | [features/gestures.md](features/gestures.md) | `npm run e2e`, `packages/core/test`, `packages/dom/test` |
-| The moodboard example | [features/moodboard.md](features/moodboard.md) | `.zeview/helpers/drive-moodboard.mjs` |
+| The moodboard example | [features/moodboard.md](features/moodboard.md) | `e2e/moodboard.mjs` |
 | The packages as npm gives them | [features/packages.md](features/packages.md) | `npm run test:pack` |
 
 ## Notes
