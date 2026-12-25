@@ -15,9 +15,9 @@ The React and Vue READMEs each have a whole small board to copy. It is the app i
 
 ## Install
 
-The packages are not on npm yet. Build the `.tgz` files, then install the ones you need from there, always with the packages they build on:
+The packages are not on npm yet. Build the `.tgz` files, then install the ones you need from there, always with the packages they build on (the last line needs bash or zsh):
 
-```sh
+```bash
 git clone https://github.com/endiluong/zboard-engine && cd zboard-engine
 npm ci && npm run pack        # writes packages/dist/*.tgz
 
