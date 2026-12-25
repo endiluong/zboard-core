@@ -101,7 +101,8 @@ jobs:
 
   # Waits until the owner approves this commit: open the run, Review deployments, Approve. The environment "main" asks
   # for it, in the repository's settings. GitHub doesn't let anyone approve their own pull request, and here the owner
-  # opens them all.
+  # opens them all. A pull request runs its own copy of this file, so this stops mistakes, not someone who may push here
+  # and wants around it: look at changes to this file.
   approval:
     name: Owner approval
     if: github.event_name == 'pull_request'

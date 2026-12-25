@@ -181,7 +181,15 @@ function Moodboard() {
     })
   );
   const [lines, setLines] = useState<readonly Line[]>([]);
-  useBoardEvent('connect', (line) => setLines((all) => [...all, line]), { board });
+  useBoardEvent(
+    'connect',
+    (line) => {
+      if (lines.some(({ from, to }) => from === line.from && to === line.to)) return;
+      setLines((all) => [...all, line]);
+      board.undo.push(() => setLines((all) => all.filter((one) => one !== line)));
+    },
+    { board }
+  );
   // Starts at the board in the middle, once its cards are measured.
   const ready = useBoard((s) => s.rects.has('stove'), { board });
   useEffect(() => {

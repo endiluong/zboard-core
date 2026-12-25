@@ -196,9 +196,12 @@ Give the board all of them, but draw only the ones in view. `createSpatialIndex`
 import { createSpatialIndex, type BoardState } from 'zboard-core';
 
 const index = createSpatialIndex();
+let known: BoardState['elements'] = new Map();
 
 /** Call it when `elements` or `rects` changed. */
 function remember({ elements, rects }: BoardState) {
+  for (const id of known.keys()) if (!elements.has(id)) index.delete(id);
+  known = elements;
   for (const el of elements.values()) {
     const { w, h } = rects.get(el.id) ?? { w: el.w, h: el.h ?? 200 };
     index.set(el.id, { x: el.x, y: el.y, w, h });
