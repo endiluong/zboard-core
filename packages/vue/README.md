@@ -75,10 +75,10 @@ Put `data-handle="resize"` on what should resize an element, and `data-handle="c
 
 | Package | For |
 | --- | --- |
-| `zboard-core` | The engine: state, gestures, selection, undo. No DOM, no dependencies. |
-| `zboard-core-dom` | The browser side: events in, smooth movement out. No framework. |
-| `zboard-core-react` | React components and hooks. |
-| `zboard-core-vue` | Vue components and composables. |
+| [`zboard-core`](https://www.npmjs.com/package/zboard-core) | The engine: state, gestures, selection, undo. Its README explains how a board works. |
+| [`zboard-core-dom`](https://www.npmjs.com/package/zboard-core-dom) | The browser side: events in, smooth movement out. No framework. |
+| [`zboard-core-react`](https://www.npmjs.com/package/zboard-core-react) | React components and hooks. |
+| `zboard-core-vue` | Vue components and composables. Not on npm yet. |
 
 ## License
 
